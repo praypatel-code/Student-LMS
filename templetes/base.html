@@ -1,0 +1,533 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LMS{% endblock %}</title>
+
+    <meta name="description" content="Academic LMS - Empowering your future with world-class online courses. Join thousands of learners today.">
+    <meta name="keywords" content="Django, LMS, Learning Management System, Online Courses, Education, Programming, Science">
+    
+    <!-- Open Graph / SEO -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    <meta property="og:title" content="Academic LMS - Learn Without Limits">
+    <meta property="og:description" content="Start, switch, or advance your career with more than 5,000 courses from world-class universities.">
+    <meta property="og:image" content="{% static 'images/og-image.jpg' %}">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts: Roboto -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    {% comment %}
+    EDUCATIONAL COMMENT:
+    This is a Django Template Tag. We use {% load static %} to load static files
+    from STATICFILES_DIRS.
+    {% endcomment %}
+
+    <style>
+        :root {
+            /* Coursera-inspired Color Palette with Dynamic Config Fallbacks */
+            --primary-color: {{ site_config.primary_color|default:"#0056D2" }};
+            --primary-hover: #00419e;
+            --secondary-color: {{ site_config.secondary_color|default:"#1F1F1F" }};
+            --bg-page: #F5F7F8;
+            --bg-surface: #FFFFFF;
+            --text-main: #1F1F1F;
+            --text-muted: #636363;
+            --border-color: #D1D7DC;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.12);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.15);
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+        }
+
+        body {
+            font-family: 'Inter', 'Open Sans', 'Roboto', sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.6;
+        }
+
+        /* Premium Navbar */
+        .navbar {
+            background-color: var(--bg-surface);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.75rem 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.6rem;
+            color: var(--primary-color) !important;
+            letter-spacing: -1px;
+        }
+
+        .nav-link {
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        /* Enterprise-Grade Buttons */
+        .btn {
+            font-weight: 700;
+            padding: 12px 28px;
+            border-radius: var(--radius-sm);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            text-transform: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            letter-spacing: 0.2px;
+            border: 2px solid transparent;
+        }
+
+        .btn:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 86, 210, 0.35) !important;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color) !important;
+            border-color: var(--primary-color) !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 6px rgba(0, 86, 210, 0.15);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover) !important;
+            border-color: var(--primary-hover) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0, 86, 210, 0.25);
+        }
+
+        .btn-outline-primary {
+            color: var(--primary-color) !important;
+            border-color: var(--primary-color) !important;
+            background-color: #ffffff !important;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color) !important;
+            color: #ffffff !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0, 86, 210, 0.15);
+        }
+
+        /* Secondary Button (Outline) */
+        .btn-outline-secondary {
+            color: var(--text-main) !important;
+            border-color: var(--border-color) !important;
+            background-color: #ffffff !important;
+        }
+
+        .btn-outline-secondary:hover {
+            background-color: var(--bg-page) !important;
+            border-color: var(--text-main) !important;
+            color: var(--text-main) !important;
+            transform: translateY(-1px);
+        }
+
+        /* Specialized Buttons */
+        .btn-google {
+            background-color: var(--primary-color) !important;
+            border: 2px solid var(--primary-color) !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 6px rgba(0, 86, 210, 0.2);
+        }
+
+        .btn-google:hover {
+            background-color: var(--primary-hover) !important;
+            border-color: var(--primary-hover) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0, 86, 210, 0.3);
+        }
+
+        /* Cards & Containers */
+        .card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-title {
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        /* Forms */
+        .form-control {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 86, 210, 0.15);
+        }
+
+        /* Layout */
+        main {
+            flex: 1;
+            padding-top: 3rem;
+            padding-bottom: 5rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            color: var(--secondary-color);
+        }
+
+        /* Feedback/Stars */
+        .stars {
+            color: #FABB05;
+            font-size: 0.9rem;
+        }
+
+        /* Chatbot Customization */
+        #chat-toggle {
+            background-color: var(--primary-color);
+            border: none;
+            width: 60px;
+            height: 60px;
+            box-shadow: var(--shadow-lg);
+        }
+    </style>
+</head>
+
+<body>
+    {% if site_config.show_announcement and site_config.announcement_text %}
+    <div class="py-2 text-center small fw-bold" style="background-color: var(--secondary-color); color: #ffffff;">
+        {{ site_config.announcement_text }}
+    </div>
+    {% endif %}
+
+    {% if site_config.show_offer and site_config.offer_text %}
+    <div class="py-2 text-center small fw-bold shadow-sm" style="background-color: #fbbc04; color: #202124;">
+        🎁 {{ site_config.offer_text }} 
+        {% if site_config.offer_link %}
+            <a href="{{ site_config.offer_link }}" class="ms-2 text-dark text-decoration-underline">Check it out!</a>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center" href="{% url 'landing' %}">
+                {% if site_config.site_logo %}
+                    <img src="{{ site_config.site_logo.url }}" alt="{{ site_config.site_name }}" style="height: 40px; margin-right: 10px;">
+                {% else %}
+                    <span style="color: var(--primary-color); font-weight: bold; font-size: 1.5rem;">{{ site_config.site_name }}</span>
+                {% endif %}
+            </a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navItems">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="navItems">
+                <ul class="navbar-nav align-items-center gap-3">
+                    {% if request.user.is_authenticated %}
+                        <li class="nav-item"><a class="nav-link px-3" href="{% url 'courses:course_list' %}">Browse</a></li>
+                        
+                        {% if request.user.is_instructor %}
+                            <li class="nav-item"><a class="nav-link px-3" href="{% url 'courses:dashboard' %}">My Learning</a></li>
+                        {% else %}
+                            <li class="nav-item"><a class="nav-link px-3" href="{% url 'courses:dashboard' %}">My Learning</a></li>
+                            <li class="nav-item"><a class="nav-link px-3 fw-bold text-primary" href="{% url 'accounts:instructor_signup' %}">Teach on Academic</a></li>
+                        {% endif %}
+
+                        <li class="nav-item">
+                            <a class="nav-link px-3 d-flex align-items-center" href="{% url 'courses:cart' %}">
+                                🛒 Cart 
+                                {% if cart_count %}
+                                <span class="badge bg-primary rounded-pill ms-1" style="font-size: 0.7rem;">{{ cart_count }}</span>
+                                {% endif %}
+                            </a>
+                        </li>
+                        <li class="nav-item"><a class="nav-link px-3" href="{% url 'courses:community_list' %}">Community</a></li>
+                        <li class="nav-item"><a class="nav-link px-3" href="{% url 'courses:contact' %}">Contact</a></li>
+                        <li class="nav-item">
+                            <a class="btn btn-outline-primary ms-2" href="{% url 'accounts:logout' %}">Sign Out</a>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link px-3 d-flex align-items-center" href="{% url 'courses:cart' %}">
+                                🛒 Cart 
+                                {% if cart_count %}
+                                <span class="badge bg-primary rounded-pill ms-1" style="font-size: 0.7rem;">{{ cart_count }}</span>
+                                {% endif %}
+                            </a>
+                        </li>
+                        <li class="nav-item"><a class="nav-link px-3" href="{% url 'accounts:login' %}">Log In</a></li>
+                        <li class="nav-item"><a class="btn btn-primary ms-2" href="{% url 'accounts:register' %}">Join for Free</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        {% comment %}
+        EDUCATIONAL COMMENT:
+        The messages framework displays one-time notifications from redirecting views.
+        {% endcomment %}
+        {% if messages %}
+        <div class="mb-4">
+            {% for message in messages %}
+            <div class="alert alert-{% if message.tags == 'error' %}danger{% elif message.tags %}{{ message.tags }}{% else %}info{% endif %} alert-dismissible fade show shadow-sm"
+                role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Professional Commercial Footer -->
+    <footer class="py-5 mt-auto" style="background-color: var(--secondary-color); color: #ffffff;">
+        <div class="container">
+            <div class="row g-4 mb-5">
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-4" style="color: var(--primary-color);">{{ site_config.site_name }}</h5>
+                    <p class="small text-secondary" style="opacity: 0.8;">Empowering learners worldwide with premium educational content. Join our global community and start your journey today.</p>
+                    <div class="d-flex gap-3 mt-4">
+                        {% if site_config.facebook_url %}<a href="{{ site_config.facebook_url }}" class="text-white fs-5"><i class="bi bi-facebook"></i></a>{% endif %}
+                        {% if site_config.twitter_url %}<a href="{{ site_config.twitter_url }}" class="text-white fs-5"><i class="bi bi-twitter-x"></i></a>{% endif %}
+                        {% if site_config.linkedin_url %}<a href="{{ site_config.linkedin_url }}" class="text-white fs-5"><i class="bi bi-linkedin"></i></a>{% endif %}
+                        {% if site_config.instagram_url %}<a href="{{ site_config.instagram_url }}" class="text-white fs-5"><i class="bi bi-instagram"></i></a>{% endif %}
+                    </div>
+                </div>
+                <div class="col-lg-2 col-6">
+                    <h6 class="fw-bold mb-4 text-white">Platform</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="{% url 'courses:course_list' %}" class="text-secondary text-decoration-none">Browse Courses</a></li>
+                        <li class="mb-2"><a href="{% url 'accounts:instructor_signup' %}" class="text-secondary text-decoration-none">Teach on Academic</a></li>
+                        <li class="mb-2"><a href="{% url 'courses:community_list' %}" class="text-secondary text-decoration-none">Community</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-6">
+                    <h6 class="fw-bold mb-4 text-white">Support</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="{% url 'courses:faq' %}" class="text-secondary text-decoration-none">Help Center / FAQ</a></li>
+                        <li class="mb-2"><a href="{% url 'courses:contact' %}" class="text-secondary text-decoration-none">Contact Us</a></li>
+                        {% if request.user.role == 'admin' %}
+                        <li class="mb-2"><a href="{% url 'courses:admin_mail_draft' %}" class="text-warning text-decoration-none">Admin Mail</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h6 class="fw-bold mb-4 text-white">Contact Info</h6>
+                    <ul class="list-unstyled small text-secondary">
+                        {% if site_config.contact_email %}
+                        <li class="mb-2 d-flex align-items-center"><i class="bi bi-envelope me-2"></i> {{ site_config.contact_email }}</li>
+                        {% endif %}
+                        {% if site_config.contact_phone %}
+                        <li class="mb-2 d-flex align-items-center"><i class="bi bi-telephone me-2"></i> {{ site_config.contact_phone }}</li>
+                        {% endif %}
+                        {% if site_config.office_address %}
+                        <li class="mb-2 d-flex align-items-start"><i class="bi bi-geo-alt me-2 mt-1"></i> {{ site_config.office_address }}</li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-secondary opacity-25">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 pt-4">
+                <p class="mb-0 text-secondary small">&copy; {% now "Y" %} {{ site_config.site_name }}. All rights reserved.</p>
+                <div class="d-flex gap-4 small">
+                    <a href="#" class="text-secondary text-decoration-none">Privacy Policy</a>
+                    <a href="#" class="text-secondary text-decoration-none">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GLOBAL FLOATING CHATBOT -->
+    <div id="chatbot-container" style="position: fixed; bottom: 20px; right: 20px; z-index: 1050; display: flex; flex-direction: column; align-items: flex-end;">
+        {% csrf_token %}
+        <div id="chat-window" class="card shadow-lg mb-3" style="width: 320px; height: 400px; display: none; overflow: hidden; border: none; border-radius: 12px;">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center py-3">
+                <h6 class="mb-0 fw-bold">Academic Assistant</h6>
+                <button id="close-chat" class="btn-close btn-close-white" style="font-size: 0.8rem;"></button>
+            </div>
+            <div id="chat-messages" class="card-body" style="background-color: #f8f9fa; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;">
+                <div class="bg-white p-2 text-dark rounded shadow-sm border align-self-start" style="max-width: 85%; font-size: 0.9rem;">
+                    Hello! I can help you find courses or answer basic questions. What are you looking for?
+                </div>
+            </div>
+            <div class="card-footer bg-white border-top p-2">
+                <div class="input-group">
+                    <input type="text" id="chat-input" class="form-control form-control-sm border-end-0" placeholder="Type or use voice..." style="font-size: 0.9rem;">
+                    <!-- VOICE SEARCH -->
+                    <button class="btn btn-outline-secondary border-start-0 border px-3 fw-bold" type="button" id="voice-btn" style="background-color: transparent;">
+                        MIC
+                    </button>
+                    <button class="btn btn-primary px-3 fw-bold" type="button" id="send-btn">
+                        SEND
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <button id="chat-toggle" class="btn btn-primary rounded-circle shadow-lg text-white font-weight-bold" style="width: 65px; height: 65px; font-size: 1.1rem; display: flex; justify-content: center; align-items: center; border: none;">
+            Chat
+        </button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const chatToggle = document.getElementById('chat-toggle');
+        const chatWindow = document.getElementById('chat-window');
+        const closeChat = document.getElementById('close-chat');
+        const chatInput = document.getElementById('chat-input');
+        const sendBtn = document.getElementById('send-btn');
+        const chatMessages = document.getElementById('chat-messages');
+        const voiceBtn = document.getElementById('voice-btn');
+
+        chatToggle.addEventListener('click', () => {
+            chatWindow.style.display = chatWindow.style.display === 'none' ? 'flex' : 'none';
+        });
+
+        closeChat.addEventListener('click', () => {
+            chatWindow.style.display = 'none';
+        });
+        
+        function getCsrfToken() {
+            const csrfInput = document.querySelector('[name=csrfmiddlewaretoken]');
+            return csrfInput ? csrfInput.value : '';
+        }
+
+        function addMessage(text, isUser) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = isUser 
+                ? "bg-primary text-white p-2 mb-1 rounded shadow-sm align-self-end mt-1" 
+                : "bg-white p-2 mb-1 text-dark rounded shadow-sm border align-self-start mt-1";
+            msgDiv.style.maxWidth = "85%";
+            msgDiv.style.fontSize = "0.9rem";
+            
+            // Basic support for **bolding** since the bot sends it
+            if (!isUser && text) {
+                const processed = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+                msgDiv.innerHTML = processed;
+            } else {
+                msgDiv.textContent = text || "...";
+            }
+            
+            if (text === "...") msgDiv.id = "bot-loading";
+            
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            return msgDiv;
+        }
+
+        chatInput.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter' && this.value.trim() !== '') {
+                sendMessage(this.value.trim());
+            }
+        });
+
+        sendBtn.addEventListener('click', function() {
+            if (chatInput.value.trim() !== '') {
+                sendMessage(chatInput.value.trim());
+            }
+        });
+
+        function sendMessage(text) {
+            addMessage(text, true);
+            chatInput.value = '';
+            
+            // Show loading bubble
+            const loadingBubble = addMessage("...", false);
+            
+            fetch('/courses/api/chat/', {
+                method: 'POST',
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCsrfToken()
+                },
+                body: JSON.stringify({ message: text })
+            })
+            .then(async response => {
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error("Server error " + response.status);
+                }
+                return response.json();
+            })
+            .then(data => {
+                loadingBubble.remove();
+                addMessage(data.response || "No response field in data.", false);
+            })
+            .catch(error => {
+                loadingBubble.remove();
+                addMessage("Error: " + error.message + ". Please ensure database is up and server is running.", false);
+            });
+        }
+
+        if ('webkitSpeechRecognition' in window) {
+            const recognition = new webkitSpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            
+            voiceBtn.addEventListener('click', () => {
+                voiceBtn.style.backgroundColor = '#ea4335';
+                voiceBtn.style.color = 'white';
+                voiceBtn.textContent = 'REC';
+                recognition.start();
+            });
+            
+            recognition.onresult = function(event) {
+                const transcript = event.results[0][0].transcript;
+                voiceBtn.style.backgroundColor = 'transparent';
+                voiceBtn.style.color = '#6c757d';
+                voiceBtn.textContent = 'MIC';
+                sendMessage(transcript);
+            };
+            
+            recognition.onerror = function() {
+                voiceBtn.style.backgroundColor = 'transparent';
+                voiceBtn.style.color = '#6c757d';
+                voiceBtn.textContent = 'MIC';
+            };
+        } else {
+            voiceBtn.style.display = 'none';
+        }
+    </script>
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
